@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>امنیت سایبری از صفر | معرفی حوزه و نقشه راه یادگیری</title>
+  <meta name="description" content="با امنیت سایبری آشنا شو و قدم‌به‌قدم مسیر یادگیری‌اش را پیش برو: از مبانی شبکه و لینوکس تا تست نفوذ، بلو تیم و ورود به بازار کار.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="امن‌راه — صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.9 8.3-7 10-4.1-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>امن‌راه</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="باز کردن منو">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="ناوبری اصلی">
+        <a href="#about">امنیت سایبری چیست؟</a>
+        <a href="#fields">حوزه‌ها</a>
+        <a href="#roadmap">نقشه راه</a>
+        <a href="#paths">مسیرهای تخصصی</a>
+        <a href="#resources">منابع</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="badge"><span class="pulse" aria-hidden="true"></span> راهنمای شروع امنیت سایبری</span>
+          <h1>امنیت سایبری را <span class="grad">از صفر</span> شروع کن.</h1>
+          <p class="lead">
+            از مفاهیم پایه تا اولین شغل؛ اینجا یاد می‌گیری امنیت سایبری چیست، چه شاخه‌هایی دارد
+            و چطور با یک نقشه راه واقع‌بینانه وارد این حوزه شوی.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#roadmap">
+              دیدن نقشه راه
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#about">امنیت سایبری چیست؟</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>۶</dt><dd>مرحله یادگیری</dd></div>
+            <div><dt>۵</dt><dd>مسیر تخصصی</dd></div>
+            <div><dt>۱۰۰٪</dt><dd>تمرین عملی</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="terminal-title">~/cyber-roadmap</span>
+            </div>
+            <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+<span class="t-out">curious-beginner</span>
+<span class="t-prompt">$</span> cat roadmap.txt
+<span class="t-out">01 fundamentals  <span class="t-ok">✓</span>
+02 networking    <span class="t-ok">✓</span>
+03 linux &amp; code  <span class="t-ok">✓</span>
+04 hands-on labs <span class="t-ok">✓</span>
+05 specialization<span class="t-warn"> …</span>
+06 first job     <span class="t-warn"> …</span></span>
+<span class="t-prompt">$</span> <span class="t-cursor"></span></code></pre>
+          </div>
+          <div class="float-card float-a">
+            <span class="float-icon ok">✓</span>
+            <div><strong>یادگیری امن</strong><small>فقط با مجوز و در آزمایشگاه</small></div>
+          </div>
+          <div class="float-card float-b">
+            <span class="float-icon info">i</span>
+            <div><strong>تمرین محور</strong><small>هر مبحث با آزمایشگاه واقعی</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">۰۱ — معرفی</span>
+          <h2>امنیت سایبری چیست؟</h2>
+          <p>
+            امنیت سایبری مجموعه‌ای از اقدامات، فناوری‌ها و فرایندهاست که از سیستم‌ها، شبکه‌ها،
+            برنامه‌ها و داده‌ها در برابر حمله، سرقت و آسیب محافظت می‌کند. هدف فقط «هک نشدن» نیست؛
+            ساختن سیستم‌هایی است که بتوانند تهدید را تشخیص دهند، در برابر آن مقاومت کنند و سریع بازیابی شوند.
+          </p>
+        </header>
+
+        <div class="cia-grid">
+          <article class="card reveal">
+            <span class="card-icon cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <h3>محرمانگی</h3>
+            <p>فقط افراد مجاز به اطلاعات و سیستم‌ها دسترسی داشته باشند؛ نه بیشتر و نه برای همیشه.</p>
+            <ul class="tick-list">
+              <li>کنترل دسترسی و اصل کمینه دسترسی</li>
+              <li>رمزنگاری داده‌ها و ارتباطات</li>
+              <li>احراز هویت چندعاملی</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+            </span>
+            <h3>یکپارچگی</h3>
+            <p>اطلاعات درست، کامل و دست‌نخورده باقی بمانند و تغییرات غیرمجاز قابل تشخیص باشند.</p>
+            <ul class="tick-list">
+              <li>هش و امضای دیجیتال</li>
+              <li>مدیریت تغییرات و نسخه‌بندی</li>
+              <li>لاگ‌گیری و پایش رویدادها</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-icon violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <h3>دسترس‌پذیری</h3>
+            <p>سرویس‌ها و داده‌ها هر زمان که نیاز است در دسترس باشند و در برابر اختلال مقاوم بمانند.</p>
+            <ul class="tick-list">
+              <li>پشتیبان‌گیری و بازیابی</li>
+              <li>مقاوم‌سازی و طراحی افزونه</li>
+              <li>مقابله با حملات ازکارافتادگی</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="note reveal">
+          <strong>سه‌گانه CIA</strong> ستون فقرات امنیت اطلاعات است: محرمانگی (Confidentiality)،
+          یکپارچگی (Integrity) و دسترس‌پذیری (Availability). تقریباً هر تصمیم امنیتی، مصداقی از
+          حفظ یکی از این سه اصل است.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FIELDS ================= -->
+    <section id="fields" class="section alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">۰۲ — حوزه‌ها</span>
+          <h2>امنیت سایبری فقط «هک کردن» نیست</h2>
+          <p>
+            این حوزه چند شاخه متفاوت دارد. لازم نیست از روز اول بدانی کدام را می‌خواهی؛
+            اما شناختن آن‌ها کمک می‌کند هدف یادگیری‌ات را بهتر انتخاب کنی.
+          </p>
+        </header>
+
+        <div class="fields-grid">
+          <article class="card field-card reveal">
+            <span class="tag red">تهاجمی</span>
+            <h3>تست نفوذ و تیم سرخ</h3>
+            <p>شبیه‌سازی حمله واقعی به شبکه، وب‌سایت و سیستم‌ها برای پیدا کردن حفره‌ها پیش از مهاجم.</p>
+            <p class="field-tools">Nmap · Burp Suite · Metasploit</p>
+          </article>
+          <article class="card field-card reveal">
+            <span class="tag blue">تدافعی</span>
+            <h3>عملیات امنیتی و تیم آبی</h3>
+            <p>پایش ترافیک و لاگ‌ها در مرکز عملیات امنیتی (SOC)، تشخیص حملات و پاسخ به آن‌ها.</p>
+            <p class="field-tools">SIEM · Wireshark · EDR</p>
+          </article>
+          <article class="card field-card reveal">
+            <span class="tag cyan">توسعه</span>
+            <h3>امنیت اپلیکیشن و وب</h3>
+            <p>بررسی کد و برنامه‌ها برای یافتن آسیب‌پذیری‌هایی مثل تزریق SQL و XSS و کمک به ساخت نرم‌افزار امن.</p>
+            <p class="field-tools">OWASP ZAP · Semgrep · Burp</p>
+          </article>
+          <article class="card field-card reveal">
+            <span class="tag amber">پاسخ</span>
+            <h3>جرم‌شناسی دیجیتال و پاسخ به حادثه</h3>
+            <p>پس از وقوع حمله، آثار مهاجم را بررسی می‌کند، دامنه نفوذ را مشخص می‌کند و سیستم را پاک‌سازی می‌کند.</p>
+            <p class="field-tools">Autopsy · Volatility · Sysmon</p>
+          </article>
+          <article class="card field-card reveal">
+            <span class="tag violet">زیرساخت</span>
+            <h3>امنیت شبکه و ابر</h3>
+            <p>طراحی و مقاوم‌سازی شبکه، فایروال‌ها و محیط‌های ابری تا مرزهای سازمان در برابر نفوذ حفظ شوند.</p>
+            <p class="field-tools">Firewall · IAM · Kubernetes</p>
+          </article>
+          <article class="card field-card reveal">
+            <span class="tag green">حاکمیت</span>
+            <h3>حاکمیت، ریسک و انطباق (GRC)</h3>
+            <p>تدوین سیاست‌ها، ارزیابی ریسک و انطباق سازمان با استانداردها و قوانین؛ پل میان امنیت و کسب‌وکار.</p>
+            <p class="field-tools">ISO 27001 · NIST · Risk Register</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP ================= -->
+    <section id="roadmap" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">۰۳ — نقشه راه</span>
+          <h2>نقشه راه یادگیری؛ از صفر تا ورود به بازار کار</h2>
+          <p>
+            این مسیر ترتیب منطقی یادگیری است، نه یک قانون سخت. کنار هر مرحله مدت تقریبی و مهارت‌های
+            کلیدی آمده. کادر هر مهارت را وقتی تیک بزن که واقعاً آن را تمرین کرده‌ای.
+          </p>
+        </header>
+
+        <div class="progress-box reveal" role="group" aria-label="پیشرفت شما در نقشه راه">
+          <div class="progress-head">
+            <div>
+              <strong>پیشرفت تو در نقشه راه</strong>
+              <span id="progress-text" class="progress-text">۰ از ۰ مهارت</span>
+            </div>
+            <button id="reset-progress" class="btn-link" type="button">شروع از نو</button>
+          </div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="درصد تکمیل">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-hint">پیشرفتت به‌صورت خودکار در همین مرورگر ذخیره می‌شود.</p>
+        </div>
+
+        <ol class="timeline">
+          <!-- Phase 1 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۱</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۱ · پایه‌ها</span>
+                  <h3>مبانی IT و شبکه</h3>
+                </div>
+                <span class="chip">۲ تا ۳ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: بفهمی کامپیوترها و شبکه‌ها چطور کار می‌کنند و داده چطور بین آن‌ها جابه‌جا می‌شود.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p1-1"><span>مفاهیم شبکه: IP، DNS، TCP/UDP، HTTP/HTTPS، پورت‌ها</span></label></li>
+                <li><label><input type="checkbox" data-skill="p1-2"><span>مدل OSI و پشته پروتکل TCP/IP</span></label></li>
+                <li><label><input type="checkbox" data-skill="p1-3"><span>کار با لینوکس در سطح کاربری: خط فرمان، مجوزها، سرویس‌ها</span></label></li>
+                <li><label><input type="checkbox" data-skill="p1-4"><span>مبانی ویندوز: کاربران، رجیستری، لاگ‌های رویداد</span></label></li>
+                <li><label><input type="checkbox" data-skill="p1-5"><span>ساخت ماشین مجازی با VirtualBox یا VMware</span></label></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Phase 2 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۲</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۲ · مفاهیم امنیت</span>
+                  <h3>مبانی امنیت و ذهنیت مهاجم</h3>
+                </div>
+                <span class="chip">۱ تا ۲ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: زبان امنیت را یاد بگیری و بفهمی مهاجم از چه راه‌هایی وارد می‌شود.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p2-1"><span>مثلث CIA و تفاوت ریسک، تهدید و آسیب‌پذیری</span></label></li>
+                <li><label><input type="checkbox" data-skill="p2-2"><span>انواع بدافزار، فیشینگ و مهندسی اجتماعی</span></label></li>
+                <li><label><input type="checkbox" data-skill="p2-3"><span>رمزنگاری کاربردی: هش، رمز متقارن و نامتقارن، TLS و گواهی‌ها</span></label></li>
+                <li><label><input type="checkbox" data-skill="p2-4"><span>احراز هویت چندعاملی و مدیریت دسترسی</span></label></li>
+                <li><label><input type="checkbox" data-skill="p2-5"><span>قوانین و اخلاق حرفه‌ای: تست فقط با مجوز کتبی</span></label></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Phase 3 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۳</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۳ · مهارت فنی</span>
+                  <h3>برنامه‌نویسی و اسکریپت‌نویسی</h3>
+                </div>
+                <span class="chip">۲ تا ۳ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: بتوانی کارهای تکراری را خودکار کنی و ابزارهای ساده خودت را بنویسی.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p3-1"><span>پایتون مقدماتی: متغیر، شرط، حلقه، تابع، فایل و ماژول</span></label></li>
+                <li><label><input type="checkbox" data-skill="p3-2"><span>آشنایی با کتابخانه‌های requests و socket</span></label></li>
+                <li><label><input type="checkbox" data-skill="p3-3"><span>مبانی Bash در لینوکس و PowerShell در ویندوز</span></label></li>
+                <li><label><input type="checkbox" data-skill="p3-4"><span>SQL پایه و درک HTML و JavaScript</span></label></li>
+                <li><label><input type="checkbox" data-skill="p3-5"><span>کار با Git و GitHub برای مستندسازی</span></label></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Phase 4 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۴</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۴ · تمرین</span>
+                  <h3>تمرین عملی در آزمایشگاه امن</h3>
+                </div>
+                <span class="chip">۳ تا ۶ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: دانش را به مهارت تبدیل کنی. اینجا مهم‌ترین بخش مسیر است؛ بدون تمرین، تئوری فراموش می‌شود.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p4-1"><span>ساخت آزمایشگاه شخصی: Kali یا Parrot همراه با ماشین‌های آسیب‌پذیر مثل DVWA و Metasploitable</span></label></li>
+                <li><label><input type="checkbox" data-skill="p4-2"><span>حل حداقل ۳۰ اتاق در TryHackMe یا ماشین در Hack The Box</span></label></li>
+                <li><label><input type="checkbox" data-skill="p4-3"><span>تمرین امنیت وب در PortSwigger Web Security Academy</span></label></li>
+                <li><label><input type="checkbox" data-skill="p4-4"><span>شرکت در CTFهای سطح مبتدی</span></label></li>
+                <li><label><input type="checkbox" data-skill="p4-5"><span>نوشتن گزارش برای هر تمرین و انتشار در GitHub یا وبلاگ</span></label></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Phase 5 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۵</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۵ · تعمیق</span>
+                  <h3>انتخاب مسیر تخصصی و گواهینامه</h3>
+                </div>
+                <span class="chip">۲ تا ۴ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: از یک مسیر تخصصی (بخش بعدی همین صفحه) را انتخاب کنی و دانشت را با یک گواهینامه معتبر تثبیت کنی.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p5-1"><span>انتخاب مسیر تخصصی بر اساس علاقه و سبک کاری‌ات</span></label></li>
+                <li><label><input type="checkbox" data-skill="p5-2"><span>انتخاب گواهینامه پایه متناسب با مسیر: Security+، eJPT یا معادل آن</span></label></li>
+                <li><label><input type="checkbox" data-skill="p5-3"><span>آمادگی برای آزمون با آزمون‌های آزمایشی و تمرین زمان‌دار</span></label></li>
+                <li><label><input type="checkbox" data-skill="p5-4"><span>ساخت یک پروژه شخصی: مثلاً خانه هانی‌پات، اسکنر کوچک یا آزمایشگاه Active Directory</span></label></li>
+              </ul>
+            </article>
+          </li>
+
+          <!-- Phase 6 -->
+          <li class="phase reveal">
+            <div class="phase-marker" aria-hidden="true">۶</div>
+            <article class="phase-card">
+              <header class="phase-head">
+                <div>
+                  <span class="phase-label">مرحله ۶ · ورود به بازار</span>
+                  <h3>پورتفولیو، رزومه و اولین شغل</h3>
+                </div>
+                <span class="chip">۱ تا ۲ ماه</span>
+              </header>
+              <p class="phase-goal">هدف: نشان دادن توانایی‌هایت به کارفرما. در امنیت، «چه ساخته‌ای و چه حل کرده‌ای» مهم‌تر از تعداد گواهینامه‌هاست.</p>
+              <ul class="checklist">
+                <li><label><input type="checkbox" data-skill="p6-1"><span>جمع‌آوری گزارش‌ها و پروژه‌ها در یک پورتفولیوی قابل ارائه</span></label></li>
+                <li><label><input type="checkbox" data-skill="p6-2"><span>نوشتن رزومه مهارت‌محور با تأکید بر پروژه‌ها، ابزارها و گواهینامه‌ها</span></label></li>
+                <li><label><input type="checkbox" data-skill="p6-3"><span>فعالیت حرفه‌ای در لینکدین، انجمن‌ها و رویدادهای محلی</span></label></li>
+                <li><label><input type="checkbox" data-skill="p6-4"><span>هدف‌گذاری نقش‌های ابتدایی: کارشناس SOC سطح ۱، تست نفوذ مقدماتی، کارآموز امنیت اپلیکیشن</span></label></li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PATHS ================= -->
+    <section id="paths" class="section alt">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">۰۴ — تخصص</span>
+          <h2>کدام مسیر تخصصی برای تو مناسب‌تر است؟</h2>
+          <p>بعد از مرحله چهارم، یکی از این مسیرها را انتخاب کن. روی هر عنوان کلیک کن تا جزئیاتش را ببینی.</p>
+        </header>
+
+        <div class="tabs reveal">
+          <div class="tablist" role="tablist" aria-label="مسیرهای تخصصی امنیت سایبری">
+            <button class="tab" role="tab" id="tab-red" aria-controls="panel-red" aria-selected="true" type="button">تیم سرخ (تهاجمی)</button>
+            <button class="tab" role="tab" id="tab-blue" aria-controls="panel-blue" aria-selected="false" tabindex="-1" type="button">تیم آبی (تدافعی)</button>
+            <button class="tab" role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" tabindex="-1" type="button">امنیت اپلیکیشن</button>
+            <button class="tab" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1" type="button">امنیت ابر</button>
+            <button class="tab" role="tab" id="tab-grc" aria-controls="panel-grc" aria-selected="false" tabindex="-1" type="button">حاکمیت و انطباق</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-red" aria-labelledby="tab-red" tabindex="0">
+            <div class="panel-main">
+              <span class="tag red">تهاجمی</span>
+              <h3>تیم سرخ و تست نفوذ</h3>
+              <p>شبیه‌سازی حملات واقعی برای سنجش دفاع‌های سازمان. مناسب کسانی که حل معما، جست‌وجو و کار عملی را دوست دارند.</p>
+              <h4>مهارت‌های کلیدی</h4>
+              <ul class="tick-list">
+                <li>تست نفوذ شبکه و وب و امنیت Active Directory</li>
+                <li>تحلیل آسیب‌پذیری و زنجیره اکسپلویت</li>
+                <li>مهارت گزارش‌نویسی و ارائه یافته‌ها به تیم فنی</li>
+              </ul>
+            </div>
+            <aside class="panel-side">
+              <div><span>ابزارها</span><p>Nmap، Burp Suite، Metasploit، BloodHound، Kali Linux</p></div>
+              <div><span>گواهینامه‌های پیشنهادی</span><p>eJPT → OSCP</p></div>
+              <div><span>تمرین پیشنهادی</span><p>ماشین‌های Hack The Box و مسیرهای TryHackMe</p></div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-blue" aria-labelledby="tab-blue" tabindex="0" hidden>
+            <div class="panel-main">
+              <span class="tag blue">تدافعی</span>
+              <h3>تیم آبی، SOC و پاسخ به حادثه</h3>
+              <p>نقطه شروع رایج برای ورود به بازار کار. مناسب کسانی که نظم، تحلیل و کار تیمی در شرایط حساس را دوست دارند.</p>
+              <h4>مهارت‌های کلیدی</h4>
+              <ul class="tick-list">
+                <li>تحلیل لاگ و پایش امنیتی با SIEM</li>
+                <li>تحلیل ترافیک شبکه و شکار تهدید</li>
+                <li>پاسخ به حادثه، مقابله با بدافزار و مستندسازی</li>
+              </ul>
+            </div>
+            <aside class="panel-side">
+              <div><span>ابزارها</span><p>Splunk یا Microsoft Sentinel، Wireshark، Sysmon، Volatility</p></div>
+              <div><span>گواهینامه‌های پیشنهادی</span><p>CompTIA CySA+، BTL1، GCIH</p></div>
+              <div><span>تمرین پیشنهادی</span><p>مسیرهای SOC در TryHackMe و چالش‌های تحلیل ترافیک</p></div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-app" aria-labelledby="tab-app" tabindex="0" hidden>
+            <div class="panel-main">
+              <span class="tag cyan">توسعه</span>
+              <h3>امنیت اپلیکیشن و وب</h3>
+              <p>پیدا کردن آسیب‌پذیری‌های نرم‌افزار و کمک به تیم توسعه برای بستن آن‌ها. مناسب کسانی که برنامه‌نویسی و وب را دوست دارند.</p>
+              <h4>مهارت‌های کلیدی</h4>
+              <ul class="tick-list">
+                <li>آشنایی عمیق با OWASP Top 10 و منطق آسیب‌پذیری‌ها</li>
+                <li>تست نفوذ وب و بررسی امنیتی کد</li>
+                <li>امنیت API و مدل‌سازی تهدید</li>
+              </ul>
+            </div>
+            <aside class="panel-side">
+              <div><span>ابزارها</span><p>Burp Suite، OWASP ZAP، Semgrep، Postman</p></div>
+              <div><span>گواهینامه‌های پیشنهادی</span><p>eWPT، Burp Suite Certified Practitioner</p></div>
+              <div><span>تمرین پیشنهادی</span><p>آزمایشگاه‌های PortSwigger Web Security Academy</p></div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-cloud" aria-labelledby="tab-cloud" tabindex="0" hidden>
+            <div class="panel-main">
+              <span class="tag violet">زیرساخت</span>
+              <h3>امنیت ابر و DevOps</h3>
+              <p>مقاوم‌سازی محیط‌های ابری، کانتینرها و خط لوله انتشار نرم‌افزار. مناسب کسانی که به زیرساخت و اتوماسیون علاقه دارند.</p>
+              <h4>مهارت‌های کلیدی</h4>
+              <ul class="tick-list">
+                <li>مدیریت هویت و دسترسی (IAM) در محیط ابری</li>
+                <li>امنیت کانتینر و Kubernetes</li>
+                <li>اسکن زیرساخت به‌عنوان کد و ادغام امنیت در CI/CD</li>
+              </ul>
+            </div>
+            <aside class="panel-side">
+              <div><span>ابزارها</span><p>AWS یا Azure، Docker، Kubernetes، Terraform، Trivy</p></div>
+              <div><span>گواهینامه‌های پیشنهادی</span><p>AWS Certified Security – Specialty، CCSP (سطح پیشرفته)</p></div>
+              <div><span>تمرین پیشنهادی</span><p>ساخت آزمایشگاه خانگی روی حساب ابری رایگان و مقاوم‌سازی آن</p></div>
+            </aside>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-grc" aria-labelledby="tab-grc" tabindex="0" hidden>
+            <div class="panel-main">
+              <span class="tag green">حاکمیت</span>
+              <h3>حاکمیت، ریسک و انطباق (GRC)</h3>
+              <p>ترجمه نیازهای امنیتی به زبان کسب‌وکار: سیاست‌گذاری، ارزیابی ریسک و انطباق با استانداردها. مناسب کسانی که تحلیل، مستندسازی و ارتباطات قوی دارند.</p>
+              <h4>مهارت‌های کلیدی</h4>
+              <ul class="tick-list">
+                <li>ارزیابی ریسک و تدوین سیاست‌های امنیتی</li>
+                <li>آشنایی با ISO 27001، NIST CSF و الزامات قانونی</li>
+                <li>ممیزی، مدیریت آسیب‌پذیری‌ها و آگاهی‌رسانی امنیتی</li>
+              </ul>
+            </div>
+            <aside class="panel-side">
+              <div><span>ابزارها</span><p>Risk Register، چارچوب‌های ISO و NIST، ابزارهای GRC</p></div>
+              <div><span>گواهینامه‌های پیشنهادی</span><p>Security+، ISO 27001 Lead Auditor، CISA، CISSP (سطح ارشد)</p></div>
+              <div><span>تمرین پیشنهادی</span><p>ارزیابی ریسک یک سازمان فرضی و نوشتن سیاست امنیتی نمونه</p></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESOURCES ================= -->
+    <section id="resources" class="section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">۰۵ — منابع</span>
+          <h2>منابع رایگان و معتبر برای شروع</h2>
+          <p>لازم نیست هزینه زیادی کنی. این منابع برای یادگیری و تمرین عملی کافی‌اند.</p>
+        </header>
+
+        <div class="resources-grid">
+          <article class="card reveal">
+            <h3>پلتفرم‌های تمرین عملی</h3>
+            <ul class="link-list">
+              <li><a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer">TryHackMe</a><span>مسیرهای گام‌به‌گام از مبتدی تا پیشرفته</span></li>
+              <li><a href="https://www.hackthebox.com" target="_blank" rel="noopener noreferrer">Hack The Box</a><span>ماشین‌های آسیب‌پذیر و آکادمی تخصصی</span></li>
+              <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a><span>آزمایشگاه‌های رایگان امنیت وب</span></li>
+              <li><a href="https://ctftime.org" target="_blank" rel="noopener noreferrer">CTFtime</a><span>تقویم مسابقات CTF</span></li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>دوره‌ها و آموزش‌ها</h3>
+            <ul class="link-list">
+              <li><a href="https://www.professormesser.com" target="_blank" rel="noopener noreferrer">Professor Messer</a><span>دوره‌های ویدیویی رایگان Security+</span></li>
+              <li><a href="https://skillsforall.com" target="_blank" rel="noopener noreferrer">Cisco Skills for All</a><span>مبانی شبکه و امنیت شبکه</span></li>
+              <li><a href="https://www.netacad.com" target="_blank" rel="noopener noreferrer">Cisco Networking Academy</a><span>دوره‌های شبکه و امنیت سایبری</span></li>
+              <li><a href="https://github.com/topics/cybersecurity" target="_blank" rel="noopener noreferrer">مخازن آموزشی GitHub</a><span>فهرست‌ها و منابع رایگان جامعه</span></li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>ابزارهایی که باید بشناسی</h3>
+            <ul class="tag-cloud" aria-label="ابزارهای امنیتی">
+              <li>Wireshark</li><li>Nmap</li><li>Burp Suite</li><li>OWASP ZAP</li>
+              <li>Kali Linux</li><li>VirtualBox</li><li>Sysmon</li><li>Splunk</li>
+              <li>Metasploit</li><li>Git</li>
+            </ul>
+            <p class="resource-note">با ابزارها بازی کن، اما اول مفاهیم را بفهم؛ ابزار بدون درک مفاهیم کافی نیست.</p>
+          </article>
+
+          <article class="card reveal">
+            <h3>مراجع و استانداردها</h3>
+            <ul class="link-list">
+              <li><a href="https://owasp.org" target="_blank" rel="noopener noreferrer">OWASP</a><span>مرجع امنیت نرم‌افزار و OWASP Top 10</span></li>
+              <li><a href="https://attack.mitre.org" target="_blank" rel="noopener noreferrer">MITRE ATT&amp;CK</a><span>پایگاه دانش تکنیک‌های مهاجمان</span></li>
+              <li><a href="https://nvd.nist.gov" target="_blank" rel="noopener noreferrer">NVD / CVE</a><span>پایگاه آسیب‌پذیری‌های شناخته‌شده</span></li>
+              <li><a href="https://www.sans.org/white-papers/" target="_blank" rel="noopener noreferrer">SANS Reading Room</a><span>مقالات و پژوهش‌های تخصصی</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="ethics reveal" id="ethics">
+          <span class="ethics-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.9 8.3-7 10-4.1-1.7-7-5.5-7-10V6l7-3z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          </span>
+          <div>
+            <h3>قانون طلایی: فقط با مجوز</h3>
+            <p>
+              هر تست امنیتی را فقط روی سیستم‌های خودت یا سیستم‌هایی انجام بده که اجازه کتبی و شفاف برای آن‌ها داری.
+              یادگیری تکنیک‌های حمله بدون درک اخلاقی و قانونی می‌تواند جرم باشد و آینده حرفه‌ای‌ات را از بین ببرد.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home" aria-label="امن‌راه — بازگشت به بالای صفحه">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.9 8.3-7 10-4.1-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>امن‌راه</span>
+      </a>
+      <div class="footer-credit">
+        <p class="credit">سازنده: <strong>اشکان یعقوبی</strong></p>
+        <p>برای یادگیری، تمرین و رشد در امنیت سایبری.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
